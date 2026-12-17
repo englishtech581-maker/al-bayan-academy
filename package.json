@@ -1,0 +1,14 @@
+{
+  "name": "albayan-global-academy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Al-Bayan Global Academy \u2014 trilingual online academy (EN/AR/UR) with student accounts, enrollments and admin panel",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "PREVIEW=1 node build.mjs"
+  }
+}

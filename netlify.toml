@@ -1,0 +1,9 @@
+[build]
+  command = "node build.mjs"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Set SITE_URL in Netlify environment variables to your real domain (used for canonical URLs & sitemap).

@@ -42,7 +42,8 @@ if (track) {
   const slides = [...track.children], dots = $$("#dots button");
   let i = 0, timer = null;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const go = (n) => { i = (n + slides.length) % slides.length; slides[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest", inline: "start" }); };
+  // scroll only the slider sideways (never the page); works for left-to-right and right-to-left pages
+  const go = (n) => { i = (n + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce ? "auto" : "smooth" }); };
   const mark = () => dots.forEach((d, k) => d.setAttribute("aria-current", k === i));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { i = slides.indexOf(e.target); mark(); } }), { root: track, threshold: [.6] });
   slides.forEach((s) => io.observe(s));
@@ -59,6 +60,10 @@ if (track) {
   track.parentElement.addEventListener("mouseenter", stop);
   track.parentElement.addEventListener("mouseleave", restart);
   track.addEventListener("focusin", stop);
+  // pause autoplay while the slider is off screen or the tab is hidden
+  let onScreen = true;
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? restart() : stop(); }).observe(track);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : onScreen && restart()));
   mark(); restart();
 }
 

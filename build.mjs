@@ -9,7 +9,7 @@
 const SITE_URL = (process.env.SITE_URL || "https://www.albayanacademy.com").replace(/\/$/, "");
 const PREVIEW = !!process.env.PREVIEW;
 // Google Search Console ownership tag (from search.google.com/search-console → HTML tag)
-const GOOGLE_VERIFY = "Ku2XksMuwdRjTEWAaBKssoK_dBUYSaBQ15JyRddHu-Y";
+const GOOGLE_VERIFY = ["Ku2XksMuwdRjTEWAaBKssoK_dBUYSaBQ15JyRddHu-Y", "KzLiYbneGvU96YoqZrl1ZS0nEgCxNCViRxoPYIqp3RQ"];
 
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
@@ -101,7 +101,7 @@ function page(opts) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="google-site-verification" content="${GOOGLE_VERIFY}">
+${GOOGLE_VERIFY.map((v) => `<meta name="google-site-verification" content="${v}">`).join("\n")}
 ${noindex ? '<meta name="robots" content="noindex">' : ""}${PREVIEW && path === "/" ? '<meta name="claude:search" content="Multi-page luxury website for a private online academy: Cambridge O Level, IGCSE and A Level tutoring, Quran, Arabic, IELTS, world languages and tech courses. Visitors browse courses by track, read teacher profiles and free study articles, and enroll through a student portal with an admin panel. Midnight emerald and champagne-gold design in English, Arabic and Urdu.">' : ""}
 <link rel="canonical" href="${canonical}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(T[lang].brand)}">
